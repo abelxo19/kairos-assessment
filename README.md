@@ -58,7 +58,7 @@ The panel loads replay exports and lets you step through them. For each step it 
 
 Values that changed since the previous step are highlighted. Prev, Next, Play and the step list only move between recorded snapshots. Nothing in the panel talks to the engine.
 
-You can use ← and → to step, Space to play, and Home or End to jump. A link like `#loss-halt/17` opens a scenario at a given step. [docs/demo.md](docs/demo.md) has a two-minute walkthrough.
+You can use ← and → to step, Space to play, and Home or End to jump. A link like `#loss-halt/17` opens a scenario at a given step.
 
 ## Checklist against the test groups
 
