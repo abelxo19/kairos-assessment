@@ -1,0 +1,14 @@
+[
+  {
+    "name": "replay-session",
+    "title": "Full session: entry, latched stop, unknown orders, restart",
+    "description": "Rejected stale, duplicate and out-of-order events, a partial entry, a latched stop with a partial exit and an 85¢ rebound, a skipped 81¢ crossing, an UNKNOWN submit and sell, a restart that waits for RESUME, then a pause.",
+    "steps": 40
+  },
+  {
+    "name": "loss-halt",
+    "title": "Loss halt: halt at 5%, latched exit continues",
+    "description": "Starts with $22 of earlier losses today. Two entries fill, one stop latches and partly sells, then a falling valuation pushes the daily loss past $25. LIVE becomes EXIT-ONLY, new buys are blocked, the latched exit finishes, the untriggered position is kept, and restart, RESUME, a $100 deposit and a price recovery do not clear the halt.",
+    "steps": 29
+  }
+]

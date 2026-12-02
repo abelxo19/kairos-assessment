@@ -1,6 +1,7 @@
 // The read-only view the React panel loads. Built from a live engine so every
 // number is the engine's own calculation, not a second copy of the rules.
 import { grossProceeds } from "./book";
+import { pct } from "./config";
 import type { Engine } from "./engine";
 
 export interface PanelContract {
@@ -32,6 +33,8 @@ export interface PanelSnapshot {
   pendingEntrySlots: number;
   exposureCents: number;
   dailyLossCents: number | null;
+  lossLimitCents: number;
+  totalExposureCapCents: number;
   contracts: PanelContract[];
 }
 
@@ -73,6 +76,8 @@ export function panelSnapshot(engine: Engine, exportedAtMs: number): PanelSnapsh
     pendingEntrySlots: engine.pendingEntrySlots(),
     exposureCents: engine.exposureCents(),
     dailyLossCents: engine.dailyLossCents(),
+    lossLimitCents: pct(s.ledger.openingEquityCents, engine.profile.lossHaltBps),
+    totalExposureCapCents: pct(s.ledger.openingEquityCents, engine.profile.totalExposureCapBps),
     contracts,
   };
 }

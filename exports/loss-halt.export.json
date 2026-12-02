@@ -1,0 +1,663 @@
+{
+  "fixture": "loss-halt",
+  "finalState": {
+    "version": 1,
+    "day": "2026-03-14",
+    "mode": "EXIT_ONLY",
+    "riskHalted": true,
+    "awaitingResume": false,
+    "pausedByOperator": false,
+    "ledger": {
+      "openingCashCents": 50000,
+      "openingEquityCents": 50000,
+      "cashCents": 57257,
+      "externalFlowsCents": 10000,
+      "liquidationValueCents": 474,
+      "valuationCurrent": true,
+      "filledBuysToday": 2,
+      "grossBuySpendCents": 972
+    },
+    "contracts": {
+      "SIM-G5-HOME": {
+        "ticker": "SIM-G5-HOME",
+        "gameId": "SIM-G5",
+        "signal": {
+          "lastPriceCents": 80,
+          "cooldownUntilMs": 1773514866010
+        },
+        "lastBook": {
+          "id": "hA3",
+          "executedAtMs": 1773514806000,
+          "yesBids": [
+            [
+              73,
+              10
+            ]
+          ],
+          "noBids": [
+            [
+              26,
+              10
+            ]
+          ]
+        }
+      },
+      "SIM-G6-AWAY": {
+        "ticker": "SIM-G6-AWAY",
+        "gameId": "SIM-G6",
+        "signal": {
+          "lastPriceCents": 81
+        },
+        "lastBook": {
+          "id": "hB2",
+          "executedAtMs": 1773514806500,
+          "yesBids": [
+            [
+              79,
+              10
+            ]
+          ],
+          "noBids": [
+            [
+              20,
+              10
+            ]
+          ]
+        },
+        "position": {
+          "qty": 6,
+          "costCents": 480,
+          "feeCents": 6,
+          "entryBook": {
+            "id": "hB1",
+            "executedAtMs": 1773514800500,
+            "yesBids": [
+              [
+                79,
+                10
+              ]
+            ]
+          },
+          "exitLatched": false,
+          "realizedProceedsCents": 0
+        }
+      },
+      "SIM-G7-HOME": {
+        "ticker": "SIM-G7-HOME",
+        "gameId": "SIM-G7",
+        "signal": {
+          "lastPriceCents": 80,
+          "cooldownUntilMs": 1773514865700
+        },
+        "lastBook": {
+          "id": "hC1",
+          "executedAtMs": 1773514805500,
+          "yesBids": [
+            [
+              79,
+              10
+            ]
+          ],
+          "noBids": [
+            [
+              20,
+              10
+            ]
+          ]
+        }
+      }
+    },
+    "intents": {
+      "SIM-G5-HOME:B1": {
+        "intentId": "SIM-G5-HOME:B1",
+        "orderId": "ord-SIM-G5-HOME:B1",
+        "ticker": "SIM-G5-HOME",
+        "gameId": "SIM-G5",
+        "side": "BUY",
+        "limitPriceCents": 80,
+        "qty": 6,
+        "filledQty": 6,
+        "status": "TERMINAL",
+        "createdAtMs": 1773514800200,
+        "reservedCents": 0,
+        "holdsEntrySlot": false,
+        "entryBook": {
+          "id": "hA1",
+          "executedAtMs": 1773514800000,
+          "yesBids": [
+            [
+              79,
+              10
+            ]
+          ]
+        },
+        "reportedFilledQty": 6
+      },
+      "SIM-G6-AWAY:B2": {
+        "intentId": "SIM-G6-AWAY:B2",
+        "orderId": "ord-SIM-G6-AWAY:B2",
+        "ticker": "SIM-G6-AWAY",
+        "gameId": "SIM-G6",
+        "side": "BUY",
+        "limitPriceCents": 80,
+        "qty": 6,
+        "filledQty": 6,
+        "status": "TERMINAL",
+        "createdAtMs": 1773514800700,
+        "reservedCents": 0,
+        "holdsEntrySlot": false,
+        "entryBook": {
+          "id": "hB1",
+          "executedAtMs": 1773514800500,
+          "yesBids": [
+            [
+              79,
+              10
+            ]
+          ]
+        },
+        "reportedFilledQty": 6
+      },
+      "SIM-G5-HOME:S3": {
+        "intentId": "SIM-G5-HOME:S3",
+        "orderId": "ord-SIM-G5-HOME:S3",
+        "ticker": "SIM-G5-HOME",
+        "gameId": "SIM-G5",
+        "side": "SELL",
+        "limitPriceCents": 70,
+        "qty": 6,
+        "filledQty": 3,
+        "status": "TERMINAL",
+        "createdAtMs": 1773514803000,
+        "reservedCents": 0,
+        "holdsEntrySlot": false,
+        "reportedFilledQty": 3
+      },
+      "SIM-G5-HOME:S4": {
+        "intentId": "SIM-G5-HOME:S4",
+        "orderId": "ord-SIM-G5-HOME:S4",
+        "ticker": "SIM-G5-HOME",
+        "gameId": "SIM-G5",
+        "side": "SELL",
+        "limitPriceCents": 71,
+        "qty": 3,
+        "filledQty": 3,
+        "status": "TERMINAL",
+        "createdAtMs": 1773514806000,
+        "reservedCents": 0,
+        "holdsEntrySlot": false,
+        "reportedFilledQty": 3
+      }
+    },
+    "streamSeq": {
+      "book:SIM-G5-HOME": 3,
+      "trade:SIM-G5-HOME": 2,
+      "book:SIM-G6-AWAY": 2,
+      "trade:SIM-G6-AWAY": 2,
+      "book:SIM-G7-HOME": 1,
+      "trade:SIM-G7-HOME": 2
+    },
+    "seenEventIds": [
+      "hA1",
+      "hT1",
+      "hT2",
+      "hB1",
+      "hT3",
+      "hT4",
+      "hA2",
+      "hC1",
+      "hT5",
+      "hT6",
+      "hA3",
+      "hB2"
+    ],
+    "seenFillIds": [
+      "ord-SIM-G5-HOME:B1-f1",
+      "ord-SIM-G6-AWAY:B2-f1",
+      "ord-SIM-G5-HOME:S3-f1",
+      "ord-SIM-G5-HOME:S4-f1"
+    ],
+    "nextIntentNo": 5,
+    "haltedAtMs": 1773514805000
+  },
+  "panel": {
+    "exportedAtMs": 1773514808500,
+    "mode": "EXIT_ONLY",
+    "simulated": true,
+    "riskHalted": true,
+    "awaitingResume": false,
+    "entryBlockReasons": [
+      "MODE_EXIT_ONLY",
+      "RISK_HALTED"
+    ],
+    "cashCents": 57257,
+    "reservedCents": 0,
+    "freeCashCents": 57257,
+    "openingCashCents": 50000,
+    "perBuyBudgetCents": 500,
+    "filledBuysToday": 2,
+    "maxFilledBuysPerDay": 100,
+    "pendingEntrySlots": 0,
+    "exposureCents": 486,
+    "dailyLossCents": 2269,
+    "lossLimitCents": 2500,
+    "totalExposureCapCents": 10000,
+    "contracts": [
+      {
+        "ticker": "SIM-G6-AWAY",
+        "gameId": "SIM-G6",
+        "heldQty": 6,
+        "stopReferenceCents": 474,
+        "stopReferencePerContractCents": 79,
+        "entryBookId": "hB1",
+        "exitState": "NONE",
+        "openOrders": []
+      }
+    ]
+  },
+  "trace": {
+    "commands": [
+      {
+        "kind": "PLACE_ORDER",
+        "write": true,
+        "intentId": "SIM-G5-HOME:B1",
+        "orderId": "ord-SIM-G5-HOME:B1",
+        "ticker": "SIM-G5-HOME",
+        "side": "BUY",
+        "tif": "IOC",
+        "limitPriceCents": 80,
+        "qty": 6,
+        "atMs": 1773514800200
+      },
+      {
+        "kind": "PLACE_ORDER",
+        "write": true,
+        "intentId": "SIM-G6-AWAY:B2",
+        "orderId": "ord-SIM-G6-AWAY:B2",
+        "ticker": "SIM-G6-AWAY",
+        "side": "BUY",
+        "tif": "IOC",
+        "limitPriceCents": 80,
+        "qty": 6,
+        "atMs": 1773514800700
+      },
+      {
+        "kind": "PLACE_ORDER",
+        "write": true,
+        "intentId": "SIM-G5-HOME:S3",
+        "orderId": "ord-SIM-G5-HOME:S3",
+        "ticker": "SIM-G5-HOME",
+        "side": "SELL",
+        "tif": "IOC",
+        "limitPriceCents": 70,
+        "qty": 6,
+        "atMs": 1773514803000
+      },
+      {
+        "kind": "PLACE_ORDER",
+        "write": true,
+        "intentId": "SIM-G5-HOME:S4",
+        "orderId": "ord-SIM-G5-HOME:S4",
+        "ticker": "SIM-G5-HOME",
+        "side": "SELL",
+        "tif": "IOC",
+        "limitPriceCents": 71,
+        "qty": 3,
+        "atMs": 1773514806000
+      }
+    ],
+    "audit": [
+      {
+        "atMs": 1773514800100,
+        "kind": "ARMED",
+        "ticker": "SIM-G5-HOME",
+        "detail": {
+          "priceCents": 78,
+          "armedUntilMs": 1773514860100
+        }
+      },
+      {
+        "atMs": 1773514800200,
+        "kind": "ARM_CONSUMED",
+        "ticker": "SIM-G5-HOME",
+        "detail": {
+          "tradeId": "hT2",
+          "priceCents": 80
+        }
+      },
+      {
+        "atMs": 1773514800200,
+        "kind": "ENTRY_ADMITTED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:B1",
+        "detail": {
+          "qty": 6,
+          "reservedCents": 486,
+          "askCents": 80,
+          "limits": {
+            "PER_BUY_BUDGET": 500,
+            "FREE_CASH": 47800,
+            "DAILY_SPEND": 50000,
+            "TOTAL_EXPOSURE": 10000,
+            "GAME_EXPOSURE": 1000
+          },
+          "entryBookId": "hA1"
+        }
+      },
+      {
+        "atMs": 1773514800200,
+        "kind": "ORDER_ACKED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:B1"
+      },
+      {
+        "atMs": 1773514800210,
+        "kind": "FILL_APPLIED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:B1",
+        "detail": {
+          "fillId": "ord-SIM-G5-HOME:B1-f1",
+          "side": "BUY",
+          "qty": 6,
+          "priceCents": 80,
+          "feeCents": 6
+        }
+      },
+      {
+        "atMs": 1773514800220,
+        "kind": "ORDER_TERMINAL",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:B1",
+        "detail": {
+          "reportedFilledQty": 6,
+          "receivedFilledQty": 6
+        }
+      },
+      {
+        "atMs": 1773514800400,
+        "kind": "MARK_APPLIED",
+        "detail": {
+          "liquidationValueCents": 474
+        }
+      },
+      {
+        "atMs": 1773514800600,
+        "kind": "ARMED",
+        "ticker": "SIM-G6-AWAY",
+        "detail": {
+          "priceCents": 77,
+          "armedUntilMs": 1773514860600
+        }
+      },
+      {
+        "atMs": 1773514800700,
+        "kind": "ARM_CONSUMED",
+        "ticker": "SIM-G6-AWAY",
+        "detail": {
+          "tradeId": "hT4",
+          "priceCents": 81
+        }
+      },
+      {
+        "atMs": 1773514800700,
+        "kind": "ENTRY_ADMITTED",
+        "ticker": "SIM-G6-AWAY",
+        "orderId": "ord-SIM-G6-AWAY:B2",
+        "detail": {
+          "qty": 6,
+          "reservedCents": 486,
+          "askCents": 80,
+          "limits": {
+            "PER_BUY_BUDGET": 500,
+            "FREE_CASH": 47314,
+            "DAILY_SPEND": 49514,
+            "TOTAL_EXPOSURE": 9514,
+            "GAME_EXPOSURE": 1000
+          },
+          "entryBookId": "hB1"
+        }
+      },
+      {
+        "atMs": 1773514800700,
+        "kind": "ORDER_ACKED",
+        "ticker": "SIM-G6-AWAY",
+        "orderId": "ord-SIM-G6-AWAY:B2"
+      },
+      {
+        "atMs": 1773514800710,
+        "kind": "FILL_APPLIED",
+        "ticker": "SIM-G6-AWAY",
+        "orderId": "ord-SIM-G6-AWAY:B2",
+        "detail": {
+          "fillId": "ord-SIM-G6-AWAY:B2-f1",
+          "side": "BUY",
+          "qty": 6,
+          "priceCents": 80,
+          "feeCents": 6
+        }
+      },
+      {
+        "atMs": 1773514800720,
+        "kind": "ORDER_TERMINAL",
+        "ticker": "SIM-G6-AWAY",
+        "orderId": "ord-SIM-G6-AWAY:B2",
+        "detail": {
+          "reportedFilledQty": 6,
+          "receivedFilledQty": 6
+        }
+      },
+      {
+        "atMs": 1773514801500,
+        "kind": "MARK_APPLIED",
+        "detail": {
+          "liquidationValueCents": 948
+        }
+      },
+      {
+        "atMs": 1773514803000,
+        "kind": "EXIT_LATCHED",
+        "ticker": "SIM-G5-HOME",
+        "detail": {
+          "qty": 6,
+          "proceedsNowCents": 432,
+          "proceedsEntryCents": 474
+        }
+      },
+      {
+        "atMs": 1773514803000,
+        "kind": "EXIT_SUBMITTED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S3",
+        "detail": {
+          "qty": 6,
+          "floorCents": 70,
+          "bookId": "hA2"
+        }
+      },
+      {
+        "atMs": 1773514803000,
+        "kind": "ORDER_ACKED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S3"
+      },
+      {
+        "atMs": 1773514803010,
+        "kind": "FILL_APPLIED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S3",
+        "detail": {
+          "fillId": "ord-SIM-G5-HOME:S3-f1",
+          "side": "SELL",
+          "qty": 3,
+          "priceCents": 72,
+          "feeCents": 3
+        }
+      },
+      {
+        "atMs": 1773514803020,
+        "kind": "ORDER_TERMINAL",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S3",
+        "detail": {
+          "reportedFilledQty": 3,
+          "receivedFilledQty": 3
+        }
+      },
+      {
+        "atMs": 1773514804000,
+        "kind": "MARK_APPLIED",
+        "detail": {
+          "liquidationValueCents": 690
+        }
+      },
+      {
+        "atMs": 1773514805000,
+        "kind": "MARK_APPLIED",
+        "detail": {
+          "liquidationValueCents": 450
+        }
+      },
+      {
+        "atMs": 1773514805000,
+        "kind": "RISK_HALTED",
+        "detail": {
+          "lossCents": 2509,
+          "limitCents": 2500
+        }
+      },
+      {
+        "atMs": 1773514805000,
+        "kind": "MODE_CHANGED",
+        "reason": "RISK_HALT",
+        "detail": {
+          "from": "LIVE",
+          "to": "EXIT_ONLY"
+        }
+      },
+      {
+        "atMs": 1773514805600,
+        "kind": "ARMED",
+        "ticker": "SIM-G7-HOME",
+        "detail": {
+          "priceCents": 79,
+          "armedUntilMs": 1773514865600
+        }
+      },
+      {
+        "atMs": 1773514805700,
+        "kind": "ARM_CONSUMED",
+        "ticker": "SIM-G7-HOME",
+        "detail": {
+          "tradeId": "hT6",
+          "priceCents": 80
+        }
+      },
+      {
+        "atMs": 1773514805700,
+        "kind": "ENTRY_SKIPPED",
+        "ticker": "SIM-G7-HOME",
+        "reason": "MODE_EXIT_ONLY",
+        "detail": {
+          "allReasons": [
+            "MODE_EXIT_ONLY",
+            "RISK_HALTED"
+          ],
+          "cooldownUntilMs": 1773514865700
+        }
+      },
+      {
+        "atMs": 1773514806000,
+        "kind": "EXIT_SUBMITTED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S4",
+        "detail": {
+          "qty": 3,
+          "floorCents": 71,
+          "bookId": "hA3"
+        }
+      },
+      {
+        "atMs": 1773514806000,
+        "kind": "ORDER_ACKED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S4"
+      },
+      {
+        "atMs": 1773514806010,
+        "kind": "FILL_APPLIED",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S4",
+        "detail": {
+          "fillId": "ord-SIM-G5-HOME:S4-f1",
+          "side": "SELL",
+          "qty": 3,
+          "priceCents": 73,
+          "feeCents": 3
+        }
+      },
+      {
+        "atMs": 1773514806010,
+        "kind": "POSITION_CLOSED",
+        "ticker": "SIM-G5-HOME",
+        "detail": {
+          "cooldownUntilMs": 1773514866010
+        }
+      },
+      {
+        "atMs": 1773514806020,
+        "kind": "ORDER_TERMINAL",
+        "ticker": "SIM-G5-HOME",
+        "orderId": "ord-SIM-G5-HOME:S4",
+        "detail": {
+          "reportedFilledQty": 3,
+          "receivedFilledQty": 3
+        }
+      },
+      {
+        "atMs": 1773514806500,
+        "kind": "STOP_HELD",
+        "ticker": "SIM-G6-AWAY",
+        "detail": {
+          "qty": 6,
+          "proceedsNowCents": 474,
+          "proceedsEntryCents": 474
+        }
+      },
+      {
+        "atMs": 1773514807000,
+        "kind": "RECOVERED",
+        "reason": "AWAITING_RESUME",
+        "detail": {
+          "openIntents": 0
+        }
+      },
+      {
+        "atMs": 1773514807500,
+        "kind": "RESUMED",
+        "detail": {
+          "clearedRecoveryGate": true
+        }
+      },
+      {
+        "atMs": 1773514807500,
+        "kind": "RESUME_LIMITED",
+        "reason": "RISK_HALTED"
+      },
+      {
+        "atMs": 1773514808000,
+        "kind": "ALLOCATION_APPLIED",
+        "detail": {
+          "amountCents": 10000
+        }
+      },
+      {
+        "atMs": 1773514808500,
+        "kind": "MARK_APPLIED",
+        "detail": {
+          "liquidationValueCents": 474
+        }
+      }
+    ]
+  },
+  "restarts": 1
+}

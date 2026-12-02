@@ -276,6 +276,8 @@
     "pendingEntrySlots": 0,
     "exposureCents": 162,
     "dailyLossCents": 4,
+    "lossLimitCents": 2500,
+    "totalExposureCapCents": 10000,
     "contracts": [
       {
         "ticker": "SIM-G1-HOME",
@@ -461,6 +463,16 @@
         "kind": "MARK_APPLIED",
         "detail": {
           "liquidationValueCents": 316
+        }
+      },
+      {
+        "atMs": 1773511201500,
+        "kind": "STOP_HELD",
+        "ticker": "SIM-G1-HOME",
+        "detail": {
+          "qty": 4,
+          "proceedsNowCents": 316,
+          "proceedsEntryCents": 316
         }
       },
       {

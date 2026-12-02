@@ -1,0 +1,36 @@
+{
+  "name": "loss-halt",
+  "title": "Loss halt: halt at 5%, latched exit continues",
+  "description": "Starts with $22 of earlier losses today. Two entries fill, one stop latches and partly sells, then a falling valuation pushes the daily loss past $25. LIVE becomes EXIT-ONLY, new buys are blocked, the latched exit finishes, the untriggered position is kept, and restart, RESUME, a $100 deposit and a price recovery do not clear the halt.",
+  "startIso": "2026-03-14T19:00:00.000Z",
+  "mode": "LIVE",
+  "ledger": { "cashCents": 47800 },
+  "scripts": {
+    "ord-SIM-G5-HOME:B1": { "fills": [{ "qty": 6, "priceCents": 80 }], "outcome": { "status": "TERMINAL", "filledQty": 6 } },
+    "ord-SIM-G6-AWAY:B2": { "fills": [{ "qty": 6, "priceCents": 80 }], "outcome": { "status": "TERMINAL", "filledQty": 6 } },
+    "ord-SIM-G5-HOME:S3": { "fills": [{ "qty": 3, "priceCents": 72 }], "outcome": { "status": "TERMINAL", "filledQty": 3 } },
+    "ord-SIM-G5-HOME:S4": { "fills": [{ "qty": 3, "priceCents": 73 }], "outcome": { "status": "TERMINAL", "filledQty": 3 } }
+  },
+  "steps": [
+    { "at": 0, "type": "BOOK", "id": "hA1", "ticker": "SIM-G5-HOME", "gameId": "SIM-G5", "seq": 1, "yesBids": [[79, 10]], "noBids": [[20, 10]] },
+    { "at": 100, "type": "TRADE", "id": "hT1", "ticker": "SIM-G5-HOME", "gameId": "SIM-G5", "seq": 1, "priceCents": 78 },
+    { "at": 200, "type": "TRADE", "id": "hT2", "ticker": "SIM-G5-HOME", "gameId": "SIM-G5", "seq": 2, "priceCents": 80 },
+    { "at": 400, "type": "MARK", "liquidationValueCents": 474 },
+    { "at": 500, "type": "BOOK", "id": "hB1", "ticker": "SIM-G6-AWAY", "gameId": "SIM-G6", "seq": 1, "yesBids": [[79, 10]], "noBids": [[20, 10]] },
+    { "at": 600, "type": "TRADE", "id": "hT3", "ticker": "SIM-G6-AWAY", "gameId": "SIM-G6", "seq": 1, "priceCents": 77 },
+    { "at": 700, "type": "TRADE", "id": "hT4", "ticker": "SIM-G6-AWAY", "gameId": "SIM-G6", "seq": 2, "priceCents": 81 },
+    { "at": 1500, "type": "MARK", "liquidationValueCents": 948 },
+    { "at": 3000, "type": "BOOK", "id": "hA2", "ticker": "SIM-G5-HOME", "seq": 2, "yesBids": [[72, 10]], "noBids": [[27, 10]] },
+    { "at": 4000, "type": "MARK", "liquidationValueCents": 690 },
+    { "at": 5000, "type": "MARK", "liquidationValueCents": 450 },
+    { "at": 5500, "type": "BOOK", "id": "hC1", "ticker": "SIM-G7-HOME", "gameId": "SIM-G7", "seq": 1, "yesBids": [[79, 10]], "noBids": [[20, 10]] },
+    { "at": 5600, "type": "TRADE", "id": "hT5", "ticker": "SIM-G7-HOME", "gameId": "SIM-G7", "seq": 1, "priceCents": 79 },
+    { "at": 5700, "type": "TRADE", "id": "hT6", "ticker": "SIM-G7-HOME", "gameId": "SIM-G7", "seq": 2, "priceCents": 80 },
+    { "at": 6000, "type": "BOOK", "id": "hA3", "ticker": "SIM-G5-HOME", "seq": 3, "yesBids": [[73, 10]], "noBids": [[26, 10]] },
+    { "at": 6500, "type": "BOOK", "id": "hB2", "ticker": "SIM-G6-AWAY", "seq": 2, "yesBids": [[79, 10]], "noBids": [[20, 10]] },
+    { "at": 7000, "type": "RESTART" },
+    { "at": 7500, "type": "OPERATOR", "action": "RESUME" },
+    { "at": 8000, "type": "ALLOCATION", "amountCents": 10000 },
+    { "at": 8500, "type": "MARK", "liquidationValueCents": 474 }
+  ]
+}

@@ -453,7 +453,8 @@ export class Engine {
     if (!pos.exitLatched) {
       const nowProceeds = grossProceeds(book.yesBids, pos.qty);
       const entryProceeds = grossProceeds(pos.entryBook.yesBids, pos.qty);
-      if (nowProceeds >= entryProceeds) return;
+      if (nowProceeds >= entryProceeds)
+        return this.log({ kind: "STOP_HELD", ticker: c.ticker, detail: { qty: pos.qty, proceedsNowCents: nowProceeds, proceedsEntryCents: entryProceeds } });
       pos.exitLatched = true;
       pos.latchedAtMs = this.now();
       this.log({ kind: "EXIT_LATCHED", ticker: c.ticker, detail: { qty: pos.qty, proceedsNowCents: nowProceeds, proceedsEntryCents: entryProceeds } });

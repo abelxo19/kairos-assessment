@@ -17,6 +17,8 @@
   "pendingEntrySlots": 0,
   "exposureCents": 162,
   "dailyLossCents": 4,
+  "lossLimitCents": 2500,
+  "totalExposureCapCents": 10000,
   "contracts": [
     {
       "ticker": "SIM-G1-HOME",

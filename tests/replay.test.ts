@@ -14,9 +14,11 @@ describe("replay runner", () => {
   });
 
   it("matches the committed export and panel snapshot", async () => {
-    const result = await runReplay(fixture);
+    const { timeline, ...result } = await runReplay(fixture);
     const committed = JSON.parse(readFileSync("exports/replay-session.export.json", "utf8"));
     expect(JSON.parse(JSON.stringify(result))).toEqual(committed);
+    const replay = JSON.parse(readFileSync("panel/public/replays/replay-session.json", "utf8"));
+    expect(replay.steps).toEqual(JSON.parse(JSON.stringify(timeline)));
     const snapshot = JSON.parse(readFileSync("panel/public/snapshot.json", "utf8"));
     expect(snapshot).toEqual(JSON.parse(JSON.stringify(result.panel)));
   });
@@ -43,5 +45,24 @@ describe("replay runner", () => {
     // Only simulated commands, and only the ones the modes allowed.
     expect(trace.commands.map((c) => c.kind)).toEqual(["PLACE_ORDER", "PLACE_ORDER", "PLACE_ORDER", "PLACE_ORDER", "RECONCILE_ORDER"]);
     expect(finalState.ledger.filledBuysToday).toBe(1);
+  });
+
+  it("records one timeline step per processed event, ending at the final snapshot", async () => {
+    const { timeline, panel, trace } = await runReplay(fixture);
+    expect(timeline[0]!.label).toBe("Start: opening state");
+    expect(timeline.at(-1)!.snapshot).toEqual(panel);
+    expect(timeline.flatMap((s) => s.audit)).toEqual(trace.audit);
+    expect(timeline.flatMap((s) => s.commands)).toEqual(trace.commands);
+  });
+
+  it("replays the loss-halt scenario into a persisted halt", async () => {
+    const halt = JSON.parse(readFileSync("fixtures/loss-halt.json", "utf8")) as Fixture;
+    const { finalState, panel, trace } = await runReplay(halt);
+    expect(finalState.riskHalted).toBe(true);
+    expect(panel.mode).toBe("EXIT_ONLY");
+    expect(trace.audit.find((a) => a.kind === "RISK_HALTED")?.detail).toEqual({ lossCents: 2509, limitCents: 2500 });
+    expect(trace.audit.some((a) => a.kind === "RESUME_LIMITED")).toBe(true);
+    // The untriggered position is kept; the latched one was fully sold.
+    expect(Object.keys(finalState.contracts).filter((t) => finalState.contracts[t]!.position)).toEqual(["SIM-G6-AWAY"]);
   });
 });

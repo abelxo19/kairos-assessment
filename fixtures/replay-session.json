@@ -1,51 +1,455 @@
 {
   "name": "replay-session",
-  "description": "Synthetic session: rejected events, a partial entry, a latched stop with a partial exit, a skipped crossing, an UNKNOWN submit, a restart, resume and pause.",
+  "title": "Full session: entry, latched stop, unknown orders, restart",
+  "description": "Rejected stale, duplicate and out-of-order events, a partial entry, a latched stop with a partial exit and an 85\u00a2 rebound, a skipped 81\u00a2 crossing, an UNKNOWN submit and sell, a restart that waits for RESUME, then a pause.",
   "startIso": "2026-03-14T18:00:00.000Z",
   "mode": "LIVE",
   "scripts": {
-    "ord-SIM-G1-HOME:B1": { "fills": [{ "qty": 4, "priceCents": 80 }], "outcome": { "status": "TERMINAL", "filledQty": 4 } },
-    "ord-SIM-G1-HOME:S2": { "fills": [{ "qty": 2, "priceCents": 78 }], "outcome": { "status": "TERMINAL", "filledQty": 2 } },
-    "ord-SIM-G1-HOME:S3": { "outcome": { "status": "UNKNOWN" } },
-    "ord-SIM-G3-AWAY:B4": { "submit": "error", "onReconcile": { "status": "TERMINAL", "filledQty": 0 } }
+    "ord-SIM-G1-HOME:B1": {
+      "fills": [
+        {
+          "qty": 4,
+          "priceCents": 80
+        }
+      ],
+      "outcome": {
+        "status": "TERMINAL",
+        "filledQty": 4
+      }
+    },
+    "ord-SIM-G1-HOME:S2": {
+      "fills": [
+        {
+          "qty": 2,
+          "priceCents": 78
+        }
+      ],
+      "outcome": {
+        "status": "TERMINAL",
+        "filledQty": 2
+      }
+    },
+    "ord-SIM-G1-HOME:S3": {
+      "outcome": {
+        "status": "UNKNOWN"
+      }
+    },
+    "ord-SIM-G3-AWAY:B4": {
+      "submit": "error",
+      "onReconcile": {
+        "status": "TERMINAL",
+        "filledQty": 0
+      }
+    }
   },
   "steps": [
-    { "at": 0, "type": "BOOK", "id": "bA1", "ticker": "SIM-G1-HOME", "gameId": "SIM-G1", "seq": 1, "ageMs": 100, "yesBids": [[79, 10]], "noBids": [[20, 10]] },
-    { "at": 100, "type": "TRADE", "id": "tA1", "ticker": "SIM-G1-HOME", "gameId": "SIM-G1", "seq": 1, "priceCents": 85 },
-    { "at": 200, "type": "TRADE", "id": "tA2", "ticker": "SIM-G1-HOME", "gameId": "SIM-G1", "seq": 2, "priceCents": 78 },
-    { "at": 300, "type": "TRADE", "id": "tA2", "ticker": "SIM-G1-HOME", "gameId": "SIM-G1", "seq": 2, "priceCents": 78 },
-    { "at": 400, "type": "TRADE", "id": "tA3", "ticker": "SIM-G1-HOME", "gameId": "SIM-G1", "seq": 3, "priceCents": 80, "ageMs": 3000 },
-    { "at": 500, "type": "BOOK", "id": "bA2", "ticker": "SIM-G1-HOME", "gameId": "SIM-G1", "seq": 2, "ageMs": 50, "yesBids": [[79, 10]], "noBids": [[20, 10]] },
-    { "at": 600, "type": "TRADE", "id": "tA4", "ticker": "SIM-G1-HOME", "gameId": "SIM-G1", "seq": 4, "priceCents": 80, "ageMs": 20 },
-    { "at": 1000, "type": "MARK", "liquidationValueCents": 316 },
-    { "at": 1500, "type": "BOOK", "id": "bA3", "ticker": "SIM-G1-HOME", "seq": 3, "yesBids": [[79, 10]], "noBids": [[20, 10]] },
-
-    { "at": 2000, "type": "BOOK", "id": "bB1", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 1, "yesBids": [[78, 10]], "noBids": [[19, 10]] },
-    { "at": 2100, "type": "TRADE", "id": "tB1", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 1, "priceCents": 77 },
-    { "at": 2200, "type": "TRADE", "id": "tB2", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 2, "priceCents": 80 },
-    { "at": 2300, "type": "BOOK", "id": "bB2", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 2, "yesBids": [[78, 10]], "noBids": [[20, 10]] },
-    { "at": 2400, "type": "TRADE", "id": "tB3", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 3, "priceCents": 79 },
-    { "at": 2500, "type": "TRADE", "id": "tB4", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 4, "priceCents": 81 },
-
-    { "at": 3000, "type": "BOOK", "id": "bA4", "ticker": "SIM-G1-HOME", "seq": 4, "yesBids": [[78, 2], [77, 5]], "noBids": [[21, 5]] },
-    { "at": 4000, "type": "BOOK", "id": "bA5", "ticker": "SIM-G1-HOME", "seq": 5, "yesBids": [[85, 10]], "noBids": [[14, 10]] },
-    { "at": 5500, "type": "BOOK", "id": "bA6", "ticker": "SIM-G1-HOME", "seq": 6, "yesBids": [[85, 10]], "noBids": [[14, 10]] },
-    { "at": 6000, "type": "BOOK", "id": "bA7", "ticker": "SIM-G1-HOME", "seq": 7, "yesBids": [[85, 10]], "noBids": [[14, 10]] },
-    { "at": 6200, "type": "TRADE", "id": "tB5", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 5, "priceCents": 79, "ageMs": -500 },
-    { "at": 6300, "type": "TRADE", "id": "tB0", "ticker": "SIM-G2-HOME", "gameId": "SIM-G2", "seq": 3, "priceCents": 78 },
-    { "at": 6500, "type": "MARK", "liquidationValueCents": 166 },
-
-    { "at": 7000, "type": "BOOK", "id": "bC1", "ticker": "SIM-G3-AWAY", "gameId": "SIM-G3", "seq": 1, "yesBids": [[78, 10]], "noBids": [[22, 10]] },
-    { "at": 7100, "type": "TRADE", "id": "tC1", "ticker": "SIM-G3-AWAY", "gameId": "SIM-G3", "seq": 1, "priceCents": 76 },
-    { "at": 7200, "type": "TRADE", "id": "tC2", "ticker": "SIM-G3-AWAY", "gameId": "SIM-G3", "seq": 2, "priceCents": 80 },
-    { "at": 7500, "type": "BOOK", "id": "bD1", "ticker": "SIM-G4-HOME", "gameId": "SIM-G4", "seq": 1, "yesBids": [[78, 10]], "noBids": [[21, 10]] },
-    { "at": 7600, "type": "TRADE", "id": "tD1", "ticker": "SIM-G4-HOME", "gameId": "SIM-G4", "seq": 1, "priceCents": 79 },
-
-    { "at": 8000, "type": "RESTART" },
-    { "at": 8600, "type": "BOOK", "id": "bD2", "ticker": "SIM-G4-HOME", "gameId": "SIM-G4", "seq": 2, "yesBids": [[78, 10]], "noBids": [[21, 10]] },
-    { "at": 8700, "type": "TRADE", "id": "tD2", "ticker": "SIM-G4-HOME", "gameId": "SIM-G4", "seq": 2, "priceCents": 81 },
-    { "at": 9000, "type": "OPERATOR", "action": "RESUME" },
-    { "at": 9500, "type": "OPERATOR", "action": "PAUSE" },
-    { "at": 10000, "type": "MARK", "liquidationValueCents": 166 }
+    {
+      "at": 0,
+      "type": "BOOK",
+      "id": "bA1",
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "seq": 1,
+      "ageMs": 100,
+      "yesBids": [
+        [
+          79,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 100,
+      "type": "TRADE",
+      "id": "tA1",
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "seq": 1,
+      "priceCents": 85
+    },
+    {
+      "at": 200,
+      "type": "TRADE",
+      "id": "tA2",
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "seq": 2,
+      "priceCents": 78
+    },
+    {
+      "at": 300,
+      "type": "TRADE",
+      "id": "tA2",
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "seq": 2,
+      "priceCents": 78
+    },
+    {
+      "at": 400,
+      "type": "TRADE",
+      "id": "tA3",
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "seq": 3,
+      "priceCents": 80,
+      "ageMs": 3000
+    },
+    {
+      "at": 500,
+      "type": "BOOK",
+      "id": "bA2",
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "seq": 2,
+      "ageMs": 50,
+      "yesBids": [
+        [
+          79,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 600,
+      "type": "TRADE",
+      "id": "tA4",
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "seq": 4,
+      "priceCents": 80,
+      "ageMs": 20
+    },
+    {
+      "at": 1000,
+      "type": "MARK",
+      "liquidationValueCents": 316
+    },
+    {
+      "at": 1500,
+      "type": "BOOK",
+      "id": "bA3",
+      "ticker": "SIM-G1-HOME",
+      "seq": 3,
+      "yesBids": [
+        [
+          79,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 2000,
+      "type": "BOOK",
+      "id": "bB1",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 1,
+      "yesBids": [
+        [
+          78,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          19,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 2100,
+      "type": "TRADE",
+      "id": "tB1",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 1,
+      "priceCents": 77
+    },
+    {
+      "at": 2200,
+      "type": "TRADE",
+      "id": "tB2",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 2,
+      "priceCents": 80
+    },
+    {
+      "at": 2300,
+      "type": "BOOK",
+      "id": "bB2",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 2,
+      "yesBids": [
+        [
+          78,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          20,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 2400,
+      "type": "TRADE",
+      "id": "tB3",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 3,
+      "priceCents": 79
+    },
+    {
+      "at": 2500,
+      "type": "TRADE",
+      "id": "tB4",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 4,
+      "priceCents": 81
+    },
+    {
+      "at": 3000,
+      "type": "BOOK",
+      "id": "bA4",
+      "ticker": "SIM-G1-HOME",
+      "seq": 4,
+      "yesBids": [
+        [
+          78,
+          2
+        ],
+        [
+          77,
+          5
+        ]
+      ],
+      "noBids": [
+        [
+          21,
+          5
+        ]
+      ]
+    },
+    {
+      "at": 4000,
+      "type": "BOOK",
+      "id": "bA5",
+      "ticker": "SIM-G1-HOME",
+      "seq": 5,
+      "yesBids": [
+        [
+          85,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          14,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 5500,
+      "type": "BOOK",
+      "id": "bA6",
+      "ticker": "SIM-G1-HOME",
+      "seq": 6,
+      "yesBids": [
+        [
+          85,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          14,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 6000,
+      "type": "BOOK",
+      "id": "bA7",
+      "ticker": "SIM-G1-HOME",
+      "seq": 7,
+      "yesBids": [
+        [
+          85,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          14,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 6200,
+      "type": "TRADE",
+      "id": "tB5",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 5,
+      "priceCents": 79,
+      "ageMs": -500
+    },
+    {
+      "at": 6300,
+      "type": "TRADE",
+      "id": "tB0",
+      "ticker": "SIM-G2-HOME",
+      "gameId": "SIM-G2",
+      "seq": 3,
+      "priceCents": 78
+    },
+    {
+      "at": 6500,
+      "type": "MARK",
+      "liquidationValueCents": 166
+    },
+    {
+      "at": 7000,
+      "type": "BOOK",
+      "id": "bC1",
+      "ticker": "SIM-G3-AWAY",
+      "gameId": "SIM-G3",
+      "seq": 1,
+      "yesBids": [
+        [
+          78,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          22,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 7100,
+      "type": "TRADE",
+      "id": "tC1",
+      "ticker": "SIM-G3-AWAY",
+      "gameId": "SIM-G3",
+      "seq": 1,
+      "priceCents": 76
+    },
+    {
+      "at": 7200,
+      "type": "TRADE",
+      "id": "tC2",
+      "ticker": "SIM-G3-AWAY",
+      "gameId": "SIM-G3",
+      "seq": 2,
+      "priceCents": 80
+    },
+    {
+      "at": 7500,
+      "type": "BOOK",
+      "id": "bD1",
+      "ticker": "SIM-G4-HOME",
+      "gameId": "SIM-G4",
+      "seq": 1,
+      "yesBids": [
+        [
+          78,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          21,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 7600,
+      "type": "TRADE",
+      "id": "tD1",
+      "ticker": "SIM-G4-HOME",
+      "gameId": "SIM-G4",
+      "seq": 1,
+      "priceCents": 79
+    },
+    {
+      "at": 8000,
+      "type": "RESTART"
+    },
+    {
+      "at": 8600,
+      "type": "BOOK",
+      "id": "bD2",
+      "ticker": "SIM-G4-HOME",
+      "gameId": "SIM-G4",
+      "seq": 2,
+      "yesBids": [
+        [
+          78,
+          10
+        ]
+      ],
+      "noBids": [
+        [
+          21,
+          10
+        ]
+      ]
+    },
+    {
+      "at": 8700,
+      "type": "TRADE",
+      "id": "tD2",
+      "ticker": "SIM-G4-HOME",
+      "gameId": "SIM-G4",
+      "seq": 2,
+      "priceCents": 81
+    },
+    {
+      "at": 9000,
+      "type": "OPERATOR",
+      "action": "RESUME"
+    },
+    {
+      "at": 9500,
+      "type": "OPERATOR",
+      "action": "PAUSE"
+    },
+    {
+      "at": 10000,
+      "type": "MARK",
+      "liquidationValueCents": 166
+    }
   ]
 }

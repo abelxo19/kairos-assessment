@@ -1,0 +1,2386 @@
+{
+  "name": "replay-session",
+  "title": "Full session: entry, latched stop, unknown orders, restart",
+  "description": "Rejected stale, duplicate and out-of-order events, a partial entry, a latched stop with a partial exit and an 85¢ rebound, a skipped 81¢ crossing, an UNKNOWN submit and sell, a restart that waits for RESUME, then a pause.",
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 1773511200000,
+      "label": "Start: opening state",
+      "source": "start",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 0,
+        "freeCashCents": 50000,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 0,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": []
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 1773511200000,
+      "label": "Book SIM-G1-HOME: YES bids 10@79¢; NO bids 10@20¢",
+      "source": "fixture",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 0,
+        "freeCashCents": 50000,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 0,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": []
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 1773511200100,
+      "label": "Trade SIM-G1-HOME at 85¢ (id tA1, seq 1)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511200100,
+          "kind": "CROSS_IGNORED",
+          "ticker": "SIM-G1-HOME",
+          "reason": "STARTUP_HIGH"
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200100,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 0,
+        "freeCashCents": 50000,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 0,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": []
+      }
+    },
+    {
+      "index": 3,
+      "atMs": 1773511200200,
+      "label": "Trade SIM-G1-HOME at 78¢ (id tA2, seq 2)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511200200,
+          "kind": "ARMED",
+          "ticker": "SIM-G1-HOME",
+          "detail": {
+            "priceCents": 78,
+            "armedUntilMs": 1773511260200
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200200,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 0,
+        "freeCashCents": 50000,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 0,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": []
+      }
+    },
+    {
+      "index": 4,
+      "atMs": 1773511200300,
+      "label": "Trade SIM-G1-HOME at 78¢ (id tA2, seq 2)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511200300,
+          "kind": "EVENT_REJECTED",
+          "ticker": "SIM-G1-HOME",
+          "reason": "DUPLICATE_ID",
+          "detail": {
+            "id": "tA2",
+            "seq": 2
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200300,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 0,
+        "freeCashCents": 50000,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 0,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": []
+      }
+    },
+    {
+      "index": 5,
+      "atMs": 1773511200400,
+      "label": "Trade SIM-G1-HOME at 80¢ (id tA3, seq 3)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511200400,
+          "kind": "EVENT_REJECTED",
+          "ticker": "SIM-G1-HOME",
+          "reason": "STALE",
+          "detail": {
+            "id": "tA3",
+            "seq": 3
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200400,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 0,
+        "freeCashCents": 50000,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 0,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": []
+      }
+    },
+    {
+      "index": 6,
+      "atMs": 1773511200500,
+      "label": "Book SIM-G1-HOME: YES bids 10@79¢; NO bids 10@20¢",
+      "source": "fixture",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200500,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 0,
+        "freeCashCents": 50000,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 0,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": []
+      }
+    },
+    {
+      "index": 7,
+      "atMs": 1773511200600,
+      "label": "Trade SIM-G1-HOME at 80¢ (id tA4, seq 4)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511200600,
+          "kind": "ARM_CONSUMED",
+          "ticker": "SIM-G1-HOME",
+          "detail": {
+            "tradeId": "tA4",
+            "priceCents": 80
+          }
+        },
+        {
+          "atMs": 1773511200600,
+          "kind": "ENTRY_ADMITTED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:B1",
+          "detail": {
+            "qty": 6,
+            "reservedCents": 486,
+            "askCents": 80,
+            "limits": {
+              "PER_BUY_BUDGET": 500,
+              "FREE_CASH": 50000,
+              "DAILY_SPEND": 50000,
+              "TOTAL_EXPOSURE": 10000,
+              "GAME_EXPOSURE": 1000
+            },
+            "entryBookId": "bA2"
+          }
+        },
+        {
+          "atMs": 1773511200600,
+          "kind": "ORDER_ACKED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:B1"
+        }
+      ],
+      "commands": [
+        {
+          "kind": "PLACE_ORDER",
+          "write": true,
+          "intentId": "SIM-G1-HOME:B1",
+          "orderId": "ord-SIM-G1-HOME:B1",
+          "ticker": "SIM-G1-HOME",
+          "side": "BUY",
+          "tif": "IOC",
+          "limitPriceCents": 80,
+          "qty": 6,
+          "atMs": 1773511200600
+        }
+      ],
+      "snapshot": {
+        "exportedAtMs": 1773511200600,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 50000,
+        "reservedCents": 486,
+        "freeCashCents": 49514,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 0,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 486,
+        "dailyLossCents": 0,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:B1",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "PENDING"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "atMs": 1773511200610,
+      "label": "Exchange fill: BUY 4 @ 80¢, fee 4¢ on ord-SIM-G1-HOME:B1",
+      "source": "exchange",
+      "audit": [
+        {
+          "atMs": 1773511200610,
+          "kind": "FILL_APPLIED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:B1",
+          "detail": {
+            "fillId": "ord-SIM-G1-HOME:B1-f1",
+            "side": "BUY",
+            "qty": 4,
+            "priceCents": 80,
+            "feeCents": 4
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200610,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49676,
+        "reservedCents": 162,
+        "freeCashCents": 49514,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 486,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:B1",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 4,
+                "status": "PENDING"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "atMs": 1773511200620,
+      "label": "Exchange outcome: ord-SIM-G1-HOME:B1 is TERMINAL (filled 4)",
+      "source": "exchange",
+      "audit": [
+        {
+          "atMs": 1773511200620,
+          "kind": "ORDER_TERMINAL",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:B1",
+          "detail": {
+            "reportedFilledQty": 4,
+            "receivedFilledQty": 4
+          }
+        },
+        {
+          "atMs": 1773511200620,
+          "kind": "RESERVATION_RELEASED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:B1",
+          "detail": {
+            "releasedCents": 162
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511200620,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "atMs": 1773511201000,
+      "label": "Valuation mark: L = $3.16",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511201000,
+          "kind": "MARK_APPLIED",
+          "detail": {
+            "liquidationValueCents": 316
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511201000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "atMs": 1773511201500,
+      "label": "Book SIM-G1-HOME: YES bids 10@79¢; NO bids 10@20¢",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511201500,
+          "kind": "STOP_HELD",
+          "ticker": "SIM-G1-HOME",
+          "detail": {
+            "qty": 4,
+            "proceedsNowCents": 316,
+            "proceedsEntryCents": 316
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511201500,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "atMs": 1773511202000,
+      "label": "Book SIM-G2-HOME: YES bids 10@78¢; NO bids 10@19¢",
+      "source": "fixture",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511202000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "atMs": 1773511202100,
+      "label": "Trade SIM-G2-HOME at 77¢ (id tB1, seq 1)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511202100,
+          "kind": "ARMED",
+          "ticker": "SIM-G2-HOME",
+          "detail": {
+            "priceCents": 77,
+            "armedUntilMs": 1773511262100
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511202100,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "atMs": 1773511202200,
+      "label": "Trade SIM-G2-HOME at 80¢ (id tB2, seq 2)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511202200,
+          "kind": "ARM_CONSUMED",
+          "ticker": "SIM-G2-HOME",
+          "detail": {
+            "tradeId": "tB2",
+            "priceCents": 80
+          }
+        },
+        {
+          "atMs": 1773511202200,
+          "kind": "ENTRY_SKIPPED",
+          "ticker": "SIM-G2-HOME",
+          "reason": "ASK_ABOVE_CAP",
+          "detail": {
+            "askCents": 81,
+            "cooldownUntilMs": 1773511262200
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511202200,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "atMs": 1773511202300,
+      "label": "Book SIM-G2-HOME: YES bids 10@78¢; NO bids 10@20¢",
+      "source": "fixture",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511202300,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "atMs": 1773511202400,
+      "label": "Trade SIM-G2-HOME at 79¢ (id tB3, seq 3)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511202400,
+          "kind": "ARM_IGNORED",
+          "ticker": "SIM-G2-HOME",
+          "reason": "COOLDOWN"
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511202400,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "atMs": 1773511202500,
+      "label": "Trade SIM-G2-HOME at 81¢ (id tB4, seq 4)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511202500,
+          "kind": "CROSS_IGNORED",
+          "ticker": "SIM-G2-HOME",
+          "reason": "NOT_ARMED"
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511202500,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "NONE",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "atMs": 1773511203000,
+      "label": "Book SIM-G1-HOME: YES bids 2@78¢, 5@77¢; NO bids 5@21¢",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511203000,
+          "kind": "EXIT_LATCHED",
+          "ticker": "SIM-G1-HOME",
+          "detail": {
+            "qty": 4,
+            "proceedsNowCents": 310,
+            "proceedsEntryCents": 316
+          }
+        },
+        {
+          "atMs": 1773511203000,
+          "kind": "EXIT_SUBMITTED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:S2",
+          "detail": {
+            "qty": 4,
+            "floorCents": 76,
+            "bookId": "bA4"
+          }
+        },
+        {
+          "atMs": 1773511203000,
+          "kind": "ORDER_ACKED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:S2"
+        }
+      ],
+      "commands": [
+        {
+          "kind": "PLACE_ORDER",
+          "write": true,
+          "intentId": "SIM-G1-HOME:S2",
+          "orderId": "ord-SIM-G1-HOME:S2",
+          "ticker": "SIM-G1-HOME",
+          "side": "SELL",
+          "tif": "IOC",
+          "limitPriceCents": 76,
+          "qty": 4,
+          "atMs": 1773511203000
+        }
+      ],
+      "snapshot": {
+        "exportedAtMs": 1773511203000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49676,
+        "reservedCents": 0,
+        "freeCashCents": 49676,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 324,
+        "dailyLossCents": 8,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 4,
+            "stopReferenceCents": 316,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_PENDING",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S2",
+                "side": "SELL",
+                "qty": 4,
+                "filledQty": 0,
+                "status": "PENDING"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "atMs": 1773511203010,
+      "label": "Exchange fill: SELL 2 @ 78¢, fee 2¢ on ord-SIM-G1-HOME:S2",
+      "source": "exchange",
+      "audit": [
+        {
+          "atMs": 1773511203010,
+          "kind": "FILL_APPLIED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:S2",
+          "detail": {
+            "fillId": "ord-SIM-G1-HOME:S2-f1",
+            "side": "SELL",
+            "qty": 2,
+            "priceCents": 78,
+            "feeCents": 2
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511203010,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_PENDING",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S2",
+                "side": "SELL",
+                "qty": 4,
+                "filledQty": 2,
+                "status": "PENDING"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "atMs": 1773511203020,
+      "label": "Exchange outcome: ord-SIM-G1-HOME:S2 is TERMINAL (filled 2)",
+      "source": "exchange",
+      "audit": [
+        {
+          "atMs": 1773511203020,
+          "kind": "ORDER_TERMINAL",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:S2",
+          "detail": {
+            "reportedFilledQty": 2,
+            "receivedFilledQty": 2
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511203020,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "LATCHED",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "atMs": 1773511204000,
+      "label": "Book SIM-G1-HOME: YES bids 10@85¢; NO bids 10@14¢",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511204000,
+          "kind": "EXIT_BLOCKED",
+          "ticker": "SIM-G1-HOME",
+          "reason": "RETRY_GAP"
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511204000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "LATCHED",
+            "openOrders": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "atMs": 1773511205500,
+      "label": "Book SIM-G1-HOME: YES bids 10@85¢; NO bids 10@14¢",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511205500,
+          "kind": "EXIT_SUBMITTED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:S3",
+          "detail": {
+            "qty": 2,
+            "floorCents": 83,
+            "bookId": "bA6"
+          }
+        },
+        {
+          "atMs": 1773511205500,
+          "kind": "ORDER_ACKED",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:S3"
+        }
+      ],
+      "commands": [
+        {
+          "kind": "PLACE_ORDER",
+          "write": true,
+          "intentId": "SIM-G1-HOME:S3",
+          "orderId": "ord-SIM-G1-HOME:S3",
+          "ticker": "SIM-G1-HOME",
+          "side": "SELL",
+          "tif": "IOC",
+          "limitPriceCents": 83,
+          "qty": 2,
+          "atMs": 1773511205500
+        }
+      ],
+      "snapshot": {
+        "exportedAtMs": 1773511205500,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_PENDING",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "PENDING"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "atMs": 1773511205520,
+      "label": "Exchange outcome: ord-SIM-G1-HOME:S3 is UNKNOWN",
+      "source": "exchange",
+      "audit": [
+        {
+          "atMs": 1773511205520,
+          "kind": "ORDER_UNKNOWN",
+          "ticker": "SIM-G1-HOME",
+          "orderId": "ord-SIM-G1-HOME:S3",
+          "reason": "VENUE_STATUS_UNKNOWN"
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511205520,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "atMs": 1773511206000,
+      "label": "Book SIM-G1-HOME: YES bids 10@85¢; NO bids 10@14¢",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511206000,
+          "kind": "EXIT_BLOCKED",
+          "ticker": "SIM-G1-HOME",
+          "reason": "SELL_UNKNOWN"
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511206000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "atMs": 1773511206200,
+      "label": "Trade SIM-G2-HOME at 79¢ (id tB5, seq 5)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511206200,
+          "kind": "EVENT_REJECTED",
+          "ticker": "SIM-G2-HOME",
+          "reason": "FUTURE_TIMESTAMP",
+          "detail": {
+            "id": "tB5",
+            "seq": 5
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511206200,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "atMs": 1773511206300,
+      "label": "Trade SIM-G2-HOME at 78¢ (id tB0, seq 3)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511206300,
+          "kind": "EVENT_REJECTED",
+          "ticker": "SIM-G2-HOME",
+          "reason": "OUT_OF_ORDER",
+          "detail": {
+            "id": "tB0",
+            "seq": 3
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511206300,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "VALUATION_STALE"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": null,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "atMs": 1773511206500,
+      "label": "Valuation mark: L = $1.66",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511206500,
+          "kind": "MARK_APPLIED",
+          "detail": {
+            "liquidationValueCents": 166
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511206500,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "atMs": 1773511207000,
+      "label": "Book SIM-G3-AWAY: YES bids 10@78¢; NO bids 10@22¢",
+      "source": "fixture",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511207000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "atMs": 1773511207100,
+      "label": "Trade SIM-G3-AWAY at 76¢ (id tC1, seq 1)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511207100,
+          "kind": "ARMED",
+          "ticker": "SIM-G3-AWAY",
+          "detail": {
+            "priceCents": 76,
+            "armedUntilMs": 1773511267100
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511207100,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "atMs": 1773511207200,
+      "label": "Trade SIM-G3-AWAY at 80¢ (id tC2, seq 2)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511207200,
+          "kind": "ARM_CONSUMED",
+          "ticker": "SIM-G3-AWAY",
+          "detail": {
+            "tradeId": "tC2",
+            "priceCents": 80
+          }
+        },
+        {
+          "atMs": 1773511207200,
+          "kind": "ENTRY_ADMITTED",
+          "ticker": "SIM-G3-AWAY",
+          "orderId": "ord-SIM-G3-AWAY:B4",
+          "detail": {
+            "qty": 6,
+            "reservedCents": 486,
+            "askCents": 78,
+            "limits": {
+              "PER_BUY_BUDGET": 500,
+              "FREE_CASH": 49830,
+              "DAILY_SPEND": 49676,
+              "TOTAL_EXPOSURE": 9838,
+              "GAME_EXPOSURE": 1000
+            },
+            "entryBookId": "bC1"
+          }
+        },
+        {
+          "atMs": 1773511207200,
+          "kind": "ORDER_UNKNOWN",
+          "ticker": "SIM-G3-AWAY",
+          "orderId": "ord-SIM-G3-AWAY:B4",
+          "reason": "SUBMIT_ERROR",
+          "detail": {
+            "error": "Error: simulated transport error"
+          }
+        }
+      ],
+      "commands": [
+        {
+          "kind": "PLACE_ORDER",
+          "write": true,
+          "intentId": "SIM-G3-AWAY:B4",
+          "orderId": "ord-SIM-G3-AWAY:B4",
+          "ticker": "SIM-G3-AWAY",
+          "side": "BUY",
+          "tif": "IOC",
+          "limitPriceCents": 80,
+          "qty": 6,
+          "atMs": 1773511207200
+        }
+      ],
+      "snapshot": {
+        "exportedAtMs": 1773511207200,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "atMs": 1773511207500,
+      "label": "Book SIM-G4-HOME: YES bids 10@78¢; NO bids 10@21¢",
+      "source": "fixture",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511207500,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "atMs": 1773511207600,
+      "label": "Trade SIM-G4-HOME at 79¢ (id tD1, seq 1)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511207600,
+          "kind": "ARMED",
+          "ticker": "SIM-G4-HOME",
+          "detail": {
+            "priceCents": 79,
+            "armedUntilMs": 1773511267600
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511207600,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "atMs": 1773511208000,
+      "label": "Restart: state saved to JSON and engine rebuilt from it",
+      "source": "restart",
+      "audit": [
+        {
+          "atMs": 1773511208000,
+          "kind": "RECOVERED",
+          "reason": "AWAITING_RESUME",
+          "detail": {
+            "openIntents": 2
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511208000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": true,
+        "entryBlockReasons": [
+          "AWAITING_RESUME"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "atMs": 1773511208600,
+      "label": "Book SIM-G4-HOME: YES bids 10@78¢; NO bids 10@21¢",
+      "source": "fixture",
+      "audit": [],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511208600,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": true,
+        "entryBlockReasons": [
+          "AWAITING_RESUME"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "atMs": 1773511208700,
+      "label": "Trade SIM-G4-HOME at 81¢ (id tD2, seq 2)",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511208700,
+          "kind": "ARM_CONSUMED",
+          "ticker": "SIM-G4-HOME",
+          "detail": {
+            "tradeId": "tD2",
+            "priceCents": 81
+          }
+        },
+        {
+          "atMs": 1773511208700,
+          "kind": "ENTRY_SKIPPED",
+          "ticker": "SIM-G4-HOME",
+          "reason": "AWAITING_RESUME",
+          "detail": {
+            "allReasons": [
+              "AWAITING_RESUME"
+            ],
+            "cooldownUntilMs": 1773511268700
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511208700,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": true,
+        "entryBlockReasons": [
+          "AWAITING_RESUME"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "atMs": 1773511209000,
+      "label": "Operator RESUME",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511209000,
+          "kind": "RESUMED",
+          "detail": {
+            "clearedRecoveryGate": true
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511209000,
+        "mode": "LIVE",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "atMs": 1773511209500,
+      "label": "Operator PAUSE",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511209500,
+          "kind": "MODE_CHANGED",
+          "reason": "OPERATOR_PAUSE",
+          "detail": {
+            "from": "LIVE",
+            "to": "EXIT_ONLY"
+          }
+        }
+      ],
+      "commands": [
+        {
+          "kind": "RECONCILE_ORDER",
+          "write": false,
+          "orderId": "ord-SIM-G3-AWAY:B4",
+          "atMs": 1773511209500
+        }
+      ],
+      "snapshot": {
+        "exportedAtMs": 1773511209500,
+        "mode": "EXIT_ONLY",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "MODE_EXIT_ONLY"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 486,
+        "freeCashCents": 49344,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 1,
+        "exposureCents": 648,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          },
+          {
+            "ticker": "SIM-G3-AWAY",
+            "gameId": "SIM-G3",
+            "heldQty": 0,
+            "stopReferenceCents": null,
+            "stopReferencePerContractCents": null,
+            "entryBookId": null,
+            "exitState": "NONE",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G3-AWAY:B4",
+                "side": "BUY",
+                "qty": 6,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "atMs": 1773511209510,
+      "label": "Exchange outcome: ord-SIM-G3-AWAY:B4 is TERMINAL (filled 0)",
+      "source": "exchange",
+      "audit": [
+        {
+          "atMs": 1773511209510,
+          "kind": "ORDER_TERMINAL",
+          "ticker": "SIM-G3-AWAY",
+          "orderId": "ord-SIM-G3-AWAY:B4",
+          "detail": {
+            "reportedFilledQty": 0,
+            "receivedFilledQty": 0
+          }
+        },
+        {
+          "atMs": 1773511209510,
+          "kind": "RESERVATION_RELEASED",
+          "ticker": "SIM-G3-AWAY",
+          "orderId": "ord-SIM-G3-AWAY:B4",
+          "detail": {
+            "releasedCents": 486
+          }
+        },
+        {
+          "atMs": 1773511209510,
+          "kind": "ENTRY_SLOT_RELEASED",
+          "ticker": "SIM-G3-AWAY",
+          "orderId": "ord-SIM-G3-AWAY:B4"
+        },
+        {
+          "atMs": 1773511209510,
+          "kind": "ENTRY_UNSUCCESSFUL",
+          "ticker": "SIM-G3-AWAY",
+          "orderId": "ord-SIM-G3-AWAY:B4",
+          "detail": {
+            "cooldownUntilMs": 1773511269510
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511209510,
+        "mode": "EXIT_ONLY",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "MODE_EXIT_ONLY"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "atMs": 1773511210000,
+      "label": "Valuation mark: L = $1.66",
+      "source": "fixture",
+      "audit": [
+        {
+          "atMs": 1773511210000,
+          "kind": "MARK_APPLIED",
+          "detail": {
+            "liquidationValueCents": 166
+          }
+        }
+      ],
+      "commands": [],
+      "snapshot": {
+        "exportedAtMs": 1773511210000,
+        "mode": "EXIT_ONLY",
+        "simulated": true,
+        "riskHalted": false,
+        "awaitingResume": false,
+        "entryBlockReasons": [
+          "MODE_EXIT_ONLY"
+        ],
+        "cashCents": 49830,
+        "reservedCents": 0,
+        "freeCashCents": 49830,
+        "openingCashCents": 50000,
+        "perBuyBudgetCents": 500,
+        "filledBuysToday": 1,
+        "maxFilledBuysPerDay": 100,
+        "pendingEntrySlots": 0,
+        "exposureCents": 162,
+        "dailyLossCents": 4,
+        "lossLimitCents": 2500,
+        "totalExposureCapCents": 10000,
+        "contracts": [
+          {
+            "ticker": "SIM-G1-HOME",
+            "gameId": "SIM-G1",
+            "heldQty": 2,
+            "stopReferenceCents": 158,
+            "stopReferencePerContractCents": 79,
+            "entryBookId": "bA2",
+            "exitState": "SELL_UNKNOWN",
+            "openOrders": [
+              {
+                "orderId": "ord-SIM-G1-HOME:S3",
+                "side": "SELL",
+                "qty": 2,
+                "filledQty": 0,
+                "status": "UNKNOWN"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

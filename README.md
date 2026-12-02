@@ -2,7 +2,7 @@
 
 A local prototype of the Kairos entry and exit rules. It has an event-driven engine, a scripted local exchange, JSON save/load, a replay runner and a read-only React/Vite status panel. Everything runs on synthetic fixtures. It has no exchange connection, no credentials and no real orders. "LIVE" is just the name of a simulated mode.
 
-![Status panel](docs/panel.jpg)
+![Status panel at the loss-halt step](docs/panel.jpg)
 
 ## Commands
 
@@ -10,13 +10,18 @@ Tested on Node 24.15.0 and npm 11.12.1 (`.nvmrc` says 24). No network is needed 
 
 ```
 npm ci                 # install from package-lock.json
-npm test               # 73 tests (vitest), no network or credentials
+npm test               # 80 tests (vitest), no network or credentials
 npm run typecheck      # tsc --noEmit
-npm run replay         # replays fixtures/replay-session.json
-npm run dev            # panel at http://localhost:5173 (reads panel/public/snapshot.json)
+npm run replay         # replays every fixture in fixtures/
+npm run dev            # panel at http://localhost:5173
 ```
 
-`npm run replay -- fixtures/<file>.json` replays another fixture. Each replay writes `exports/<name>.export.json` (final state, panel snapshot and the full command/audit trace) and overwrites `panel/public/snapshot.json`.
+`npm run replay -- fixtures/<file>.json` replays just one fixture. For each fixture, the replay writes:
+
+- `exports/<name>.export.json`: the final state, the panel snapshot and the full command/audit trace;
+- `panel/public/replays/<name>.json`: one snapshot per step, for the panel.
+
+`panel/public/snapshot.json` is the final snapshot of the main session. The panel falls back to it if no step files exist.
 
 ## Layout
 
@@ -28,8 +33,9 @@ npm run dev            # panel at http://localhost:5173 (reads panel/public/snap
 | `src/engine/infra.ts` | Injected clock, serial admission queue, adapter interface, JSON file store |
 | `src/adapter/scriptedExchange.ts` | Scripted exchange: fill, partial, zero-fill, reject, UNKNOWN and submit-error outcomes |
 | `src/replay/` | Replay runner and CLI, including a mid-run RESTART that reloads from JSON |
-| `panel/` | The React/Vite status panel (no buttons) |
-| `fixtures/replay-session.json` | Representative synthetic session |
+| `panel/` | The React/Vite panel: a read-only status view plus a replay step-through |
+| `fixtures/replay-session.json` | Main synthetic session: entry, latched stop, unknown orders, restart |
+| `fixtures/loss-halt.json` | Loss-halt session: halt at 5%, latched exit continues, halt survives restart |
 | `exports/replay-session.export.json` | Its exported state and action/audit trace |
 | `docs/design-notes.md` | Design notes A (requirement review) and B (rollover and production readiness) |
 
@@ -41,6 +47,19 @@ npm run dev            # panel at http://localhost:5173 (reads panel/public/snap
 - The stop compares total proceeds for the same q, `grossProceeds(book, q) < grossProceeds(entryBook, q)`, so there are no fractions. Once latched, the stop holds through rebounds, partial sales and restarts.
 - Daily loss = `max(0, E0 + F − C − L)`. It's only checked when L is verified, meaning a mark arrived after the last position change, or nothing is held.
 
+## The panel
+
+The panel loads replay exports and lets you step through them. For each step it shows:
+
+- the input event, in plain words;
+- what the engine decided, with skips and blocks in the alert colour;
+- the simulated commands it sent;
+- the full status: mode, entry-block reasons, cash and reservations, filled buys out of 100, held quantity, stop reference and exit state.
+
+Values that changed since the previous step are highlighted. Prev, Next, Play and the step list only move between recorded snapshots. Nothing in the panel talks to the engine.
+
+You can use ← and → to step, Space to play, and Home or End to jump. A link like `#loss-halt/17` opens a scenario at a given step. [docs/demo.md](docs/demo.md) has a two-minute walkthrough.
+
 ## Checklist against the test groups
 
 | Group | Status | Tests |
@@ -51,7 +70,7 @@ npm run dev            # panel at http://localhost:5173 (reads panel/public/snap
 | T4 quota, exposure and concurrent requests | Implemented | `tests/t4-quota.test.ts` |
 | T5 unknown outcomes and restart | Implemented | `tests/t5-recovery.test.ts` |
 | T6 modes and loss halt | Implemented, but DEMO only blocks writes (see limitations) | `tests/t6-modes.test.ts` |
-| React/Vite panel | Implemented, read-only | `tests/panel.test.tsx`, checked in the browser |
+| React/Vite panel | Implemented, read-only replay viewer | `tests/panel.test.tsx`, checked in the browser at desktop and mobile widths |
 | Replay and export | Implemented, deterministic | `tests/replay.test.ts` |
 | Midnight rollover | Not implemented. Entries block with `DAY_BASELINE_MISSING`, and the trace is in note B | `tests/day-baseline.test.ts` |
 
@@ -81,13 +100,18 @@ npm run dev            # panel at http://localhost:5173 (reads panel/public/snap
 
 ## Time spent
 
-About 25 minutes of wall-clock time on 2 December 2026 (07:44 to 08:06 EAT), with AI assistance. That covers reading the brief, the engine, tests, panel and docs. It doesn't include a later walkthrough.
+About 35 minutes of wall-clock time on 2 December 2026, with AI assistance:
+
+- 07:44 to 08:06 EAT: reading the brief, the engine, tests, panel and docs;
+- 08:07 to 08:20: reworking the panel into a responsive replay viewer.
+
+It doesn't include rehearsing the walkthrough.
 
 ## AI and library disclosure
 
 **AI.** I used Claude Code (Anthropic's Claude Opus 5.5) to draft the engine, adapter, tests, panel and these docs from my reading of the brief. I checked its output in these ways:
 
-- the 73 tests, written against the brief's cases rather than against the code;
+- the 80 tests, written against the brief's cases rather than against the code. They also caught a real panel bug: an effect that returned a value React then tried to run as a cleanup function;
 - deliberate mutations, each of which made at least one test fail: loss halt at `<=` instead of `<`, stop trigger at equality, arm expiry made exclusive, counting every fill, removing the duplicate-fill check, skipping the recovery gate, and removing the serial queue;
 - `tsc --noEmit` in strict mode;
 - reading the replay trace line by line;

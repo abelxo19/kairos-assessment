@@ -1,122 +1,168 @@
-// Read-only status panel. It only displays a replay-exported snapshot; there
-// are no buttons and nothing here can send an order.
-import type { PanelSnapshot } from "../../src/engine/panelSnapshot";
+// Read-only engine status for one snapshot. Nothing here can send an order.
+// When `previous` is given, values that changed since that snapshot are marked.
+import type { PanelContract, PanelSnapshot } from "../../src/engine/panelSnapshot";
+import { REASON_TEXT, usd } from "./describe";
 
-const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
-
-/** Plain-language text for each block reason, so nobody has to remember the codes. */
-export const REASON_TEXT: Record<string, string> = {
-  MODE_EXIT_ONLY: "Exit-only mode: no new buys, exits continue.",
-  MODE_OFF: "Off: no simulated writes at all.",
-  MODE_DEMO: "Demo: separate ledger, no production management.",
-  MODE_STOPPING: "Stopping: only cancelling existing orders.",
-  RISK_HALTED: "Daily loss reached 5% of opening equity. Restart, deposits and price recovery do not clear it.",
-  AWAITING_RESUME: "Recovered from saved state. An operator RESUME is needed before new entries.",
-  DAY_BASELINE_MISSING: "New UTC day without a fresh opening baseline.",
-  VALUATION_STALE: "Positions changed since the last liquidation mark.",
-  DAILY_BUY_QUOTA_REACHED: "100 filled buy orders (including pending slots) reached for today.",
-  CONTRACT_SLOTS_FULL: "All 20 contract slots are in use.",
+const MODE_TEXT: Record<string, string> = {
+  LIVE: "Guarded buys and verified exits allowed.",
+  EXIT_ONLY: "No new buys. Approved exits continue.",
+  OFF: "No simulated writes at all.",
+  DEMO: "Separate ledger. No production management.",
+  STOPPING: "Only cancelling existing orders.",
 };
 
-const EXIT_TEXT: Record<string, string> = {
-  NONE: "Not triggered",
-  LATCHED: "Latched, waiting for a sellable book",
-  SELL_PENDING: "Sell order pending",
-  SELL_UNKNOWN: "Sell status unknown, no new sell until reconciled",
+const EXIT_TEXT: Record<PanelContract["exitState"], string> = {
+  NONE: "Stop not triggered",
+  LATCHED: "Stop latched, waiting for a sellable book",
+  SELL_PENDING: "Exit sell working",
+  SELL_UNKNOWN: "Exit sell UNKNOWN, no new sell until reconciled",
 };
 
-export function StatusPanel({ snapshot: s }: { snapshot: PanelSnapshot }) {
+export function StatusPanel({ snapshot: s, previous }: { snapshot: PanelSnapshot; previous?: PanelSnapshot }) {
   const blocked = s.entryBlockReasons.length > 0;
+  const changed = (key: keyof PanelSnapshot) => previous !== undefined && JSON.stringify(previous[key]) !== JSON.stringify(s[key]);
+  const lossShare = s.dailyLossCents === null ? 0 : Math.min(1, s.dailyLossCents / s.lossLimitCents);
+
   return (
-    <main className="panel" aria-label="Simulated engine status">
-      <p className="banner">Simulation only. Local fixtures, no exchange connection, no real orders.</p>
+    <div className="status" aria-label="Simulated engine status">
+      <div className="cards">
+        <section className={`card${changed("mode") ? " changed" : ""}`} aria-labelledby="mode-h">
+          <h2 id="mode-h">Simulated mode</h2>
+          <p className={`mode${s.mode === "LIVE" ? "" : " alert-text"}`} data-testid="mode">
+            {s.mode.replace("_", "-")}
+          </p>
+          <p className="muted small">{MODE_TEXT[s.mode]}</p>
+        </section>
 
-      <header className="head">
-        <div>
-          <span className="label">Simulated mode</span>
-          <h1 className="mode" data-testid="mode">{s.mode.replace("_", "-")}</h1>
-        </div>
-        <span className={blocked ? "pill alert" : "pill"} data-testid="entry-state">
-          {blocked ? "Entries blocked" : "Entries allowed"}
-        </span>
-      </header>
-
-      <section aria-labelledby="blocks">
-        <h2 id="blocks">Entry blocks</h2>
-        {blocked ? (
-          <ul className="reasons">
-            {s.entryBlockReasons.map((r) => (
-              <li key={r}>
-                <code>{r}</code> {REASON_TEXT[r] ?? ""}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="muted">None. New entries still need a fresh signal and every guard to pass.</p>
-        )}
-      </section>
-
-      <section aria-labelledby="money" className="grid">
-        <h2 id="money" className="span">Cash and limits</h2>
-        <Stat label="Cash" value={usd(s.cashCents)} testId="cash" />
-        <Stat label="Reserved" value={usd(s.reservedCents)} testId="reserved" />
-        <Stat label="Free cash" value={usd(s.freeCashCents)} />
-        <Stat label="Filled buys today" value={`${s.filledBuysToday} / ${s.maxFilledBuysPerDay}`} testId="buys" />
-        <Stat label="Pending entry slots" value={String(s.pendingEntrySlots)} />
-        <Stat label="Exposure" value={usd(s.exposureCents)} />
-        <Stat label="Opening cash D (frozen)" value={usd(s.openingCashCents)} />
-        <Stat label="Per-buy limit (1% of D)" value={usd(s.perBuyBudgetCents)} />
-        <Stat label="Daily loss" value={s.dailyLossCents === null ? "Not verifiable" : usd(s.dailyLossCents)} />
-      </section>
-
-      <section aria-labelledby="positions">
-        <h2 id="positions">Positions and exits</h2>
-        {s.contracts.length === 0 ? (
-          <p className="muted">No held positions or open orders.</p>
-        ) : (
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Contract</th>
-                <th scope="col">Held</th>
-                <th scope="col">Stop reference B_entry(q)</th>
-                <th scope="col">Exit state</th>
-              </tr>
-            </thead>
-            <tbody>
-              {s.contracts.map((c) => (
-                <tr key={c.ticker}>
-                  <td>
-                    {c.ticker}
-                    <span className="sub">{c.gameId}</span>
-                  </td>
-                  <td>{c.heldQty}</td>
-                  <td>
-                    {c.stopReferenceCents === null
-                      ? "n/a"
-                      : `${usd(c.stopReferenceCents)} for ${c.heldQty} (${c.stopReferencePerContractCents}¢ each)`}
-                    {c.entryBookId && <span className="sub">from book {c.entryBookId}</span>}
-                  </td>
-                  <td className={c.exitState === "NONE" ? "" : "alert-text"}>{EXIT_TEXT[c.exitState]}</td>
-                </tr>
+        <section className={`card${changed("entryBlockReasons") ? " changed" : ""}`} aria-labelledby="entry-h">
+          <h2 id="entry-h">New entries</h2>
+          <p className={blocked ? "big alert-text" : "big"} data-testid="entry-state">
+            {blocked ? "Blocked" : "Allowed"}
+          </p>
+          {blocked ? (
+            <ul className="reasons">
+              {s.entryBlockReasons.map((r) => (
+                <li key={r}>
+                  <code>{r}</code>
+                  <span>{REASON_TEXT[r] ?? ""}</span>
+                </li>
               ))}
-            </tbody>
-          </table>
-        )}
+            </ul>
+          ) : (
+            <p className="muted small">A fresh signal still has to pass every guard.</p>
+          )}
+        </section>
+
+        <section className={`card${changed("dailyLossCents") || changed("riskHalted") ? " changed" : ""}`} aria-labelledby="loss-h">
+          <h2 id="loss-h">Daily loss</h2>
+          <p className={s.riskHalted ? "big alert-text" : "big"} data-testid="loss">
+            {s.dailyLossCents === null ? "Not verifiable" : usd(s.dailyLossCents)}
+            <span className="of"> of {usd(s.lossLimitCents)} limit</span>
+          </p>
+          <Meter share={lossShare} alert={s.riskHalted || lossShare >= 1} label="Daily loss against the 5% halt limit" />
+          <p className="small">
+            {s.riskHalted ? (
+              <strong className="alert-text">RISK HALTED. Buys blocked until the owner clears it.</strong>
+            ) : s.dailyLossCents === null ? (
+              <span className="muted">Waiting for a valuation mark after the last fill.</span>
+            ) : (
+              <span className="muted">Halts at 5% of opening equity (equality triggers).</span>
+            )}
+          </p>
+        </section>
+      </div>
+
+      <section aria-labelledby="money-h">
+        <h2 id="money-h" className="section-h">Cash, reservations and limits</h2>
+        <div className="stats">
+          <Stat label="Cash" value={usd(s.cashCents)} testId="cash" changed={changed("cashCents")} />
+          <Stat label="Reserved" value={usd(s.reservedCents)} testId="reserved" changed={changed("reservedCents")} />
+          <Stat label="Free cash" value={usd(s.freeCashCents)} changed={changed("freeCashCents")} />
+          <Stat label="Exposure" value={`${usd(s.exposureCents)}`} note={`cap ${usd(s.totalExposureCapCents)}`} changed={changed("exposureCents")} />
+          <Stat label="Opening cash D" value={usd(s.openingCashCents)} note="frozen for the day" />
+          <Stat label="Per-buy limit" value={usd(s.perBuyBudgetCents)} note="1% of D, fees included" />
+        </div>
+        <div className={`quota${changed("filledBuysToday") || changed("pendingEntrySlots") ? " changed" : ""}`}>
+          <div className="quota-row">
+            <span className="label">Filled buys today</span>
+            <span className="value" data-testid="buys">
+              {s.filledBuysToday} / {s.maxFilledBuysPerDay}
+            </span>
+            <span className="muted small">{s.pendingEntrySlots} pending slot(s)</span>
+          </div>
+          <Meter share={(s.filledBuysToday + s.pendingEntrySlots) / s.maxFilledBuysPerDay} alert={false} label="Filled buys out of 100" />
+        </div>
       </section>
 
-      <footer className="muted">Snapshot exported at {new Date(s.exportedAtMs).toISOString()} (simulated clock).</footer>
-    </main>
+      <section aria-labelledby="pos-h">
+        <h2 id="pos-h" className="section-h">Positions and exits</h2>
+        {s.contracts.length === 0 ? (
+          <p className="muted empty">No held positions or open orders.</p>
+        ) : (
+          <div className="positions">
+            {s.contracts.map((c) => (
+              <Position key={c.ticker} c={c} changed={previous !== undefined && JSON.stringify(previous.contracts.find((p) => p.ticker === c.ticker)) !== JSON.stringify(c)} />
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
   );
 }
 
-function Stat({ label, value, testId }: { label: string; value: string; testId?: string }) {
+function Position({ c, changed }: { c: PanelContract; changed: boolean }) {
+  const alert = c.exitState !== "NONE";
   return (
-    <div className="stat">
+    <article className={`card position${changed ? " changed" : ""}`} aria-label={`Contract ${c.ticker}`}>
+      <header>
+        <strong>{c.ticker}</strong>
+        <span className="muted small">{c.gameId}</span>
+      </header>
+      <dl>
+        <div>
+          <dt>Held</dt>
+          <dd data-testid={`held-${c.ticker}`}>{c.heldQty}</dd>
+        </div>
+        <div>
+          <dt>Stop reference B_entry(q)</dt>
+          <dd>
+            {c.stopReferenceCents === null ? "n/a" : `${usd(c.stopReferenceCents)} for ${c.heldQty} (${c.stopReferencePerContractCents}¢ each)`}
+            {c.entryBookId && <span className="muted small block">from entry book {c.entryBookId}</span>}
+          </dd>
+        </div>
+      </dl>
+      <p className={`exit${alert ? " alert-text" : ""}`}>{EXIT_TEXT[c.exitState]}</p>
+      {c.openOrders.length > 0 && (
+        <ul className="orders small">
+          {c.openOrders.map((o) => (
+            <li key={o.orderId}>
+              {o.side} {o.filledQty}/{o.qty} · <span className={o.status === "UNKNOWN" ? "alert-text" : ""}>{o.status}</span> · <code>{o.orderId}</code>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+function Stat({ label, value, note, testId, changed }: { label: string; value: string; note?: string; testId?: string; changed?: boolean }) {
+  return (
+    <div className={`stat${changed ? " changed" : ""}`}>
       <span className="label">{label}</span>
       <span className="value" data-testid={testId}>
         {value}
       </span>
+      {note && <span className="muted small">{note}</span>}
+      {changed && <span className="sr-only">(changed this step)</span>}
+    </div>
+  );
+}
+
+function Meter({ share, alert, label }: { share: number; alert: boolean; label: string }) {
+  const pct = Math.round(Math.max(0, Math.min(1, share)) * 100);
+  return (
+    <div className="meter" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+      <div className={alert ? "fill alert-bg" : "fill"} style={{ width: `${pct}%` }} />
     </div>
   );
 }
