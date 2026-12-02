@@ -81,7 +81,7 @@ npm run dev            # panel at http://localhost:5173 (reads panel/public/snap
 
 ## Time spent
 
-About 40 minutes of wall-clock time on 2 December 2026 (07:44 to roughly 08:25 EAT), with AI assistance. That covers reading the brief, the engine, tests, panel and docs. It doesn't include a later walkthrough.
+About 25 minutes of wall-clock time on 2 December 2026 (07:44 to 08:06 EAT), with AI assistance. That covers reading the brief, the engine, tests, panel and docs. It doesn't include a later walkthrough.
 
 ## AI and library disclosure
 
