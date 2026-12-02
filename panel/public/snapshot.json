@@ -1,0 +1,40 @@
+{
+  "exportedAtMs": 1773511210000,
+  "mode": "EXIT_ONLY",
+  "simulated": true,
+  "riskHalted": false,
+  "awaitingResume": false,
+  "entryBlockReasons": [
+    "MODE_EXIT_ONLY"
+  ],
+  "cashCents": 49830,
+  "reservedCents": 0,
+  "freeCashCents": 49830,
+  "openingCashCents": 50000,
+  "perBuyBudgetCents": 500,
+  "filledBuysToday": 1,
+  "maxFilledBuysPerDay": 100,
+  "pendingEntrySlots": 0,
+  "exposureCents": 162,
+  "dailyLossCents": 4,
+  "contracts": [
+    {
+      "ticker": "SIM-G1-HOME",
+      "gameId": "SIM-G1",
+      "heldQty": 2,
+      "stopReferenceCents": 158,
+      "stopReferencePerContractCents": 79,
+      "entryBookId": "bA2",
+      "exitState": "SELL_UNKNOWN",
+      "openOrders": [
+        {
+          "orderId": "ord-SIM-G1-HOME:S3",
+          "side": "SELL",
+          "qty": 2,
+          "filledQty": 0,
+          "status": "UNKNOWN"
+        }
+      ]
+    }
+  ]
+}
